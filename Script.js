@@ -1,4 +1,4 @@
-//Criação das variaveis
+// Variáveis globais de controle
 let ultimaRaca = '';
 let ultimoatr = '';
 let checkBoxSelecionadas = 0;
@@ -398,18 +398,18 @@ function CalculaCustoGlobal() {
 
     valor = Math.max(-1, Math.min(4, Math.trunc(valor)));
 
-    // 2. Descobre o custo desse valor na nossa tabela
+    // Descobre o custo desse valor na nossa tabela
     let custoDoAtributo = tabelaCusto[valor];
 
-    // 3. Atualiza o custo individual na tela
+    // Atualiza o custo individual na tela
     let idCusto = id.replace('val_', 'cus_');
     document.getElementById(idCusto).innerText = custoDoAtributo;
 
-    // 4. Soma no total de pontos gastos
+    // Soma no total de pontos gastos
     pontosGastos += custoDoAtributo;
   });
 
-  // 5. Atualiza o painel principal (10 pontos iniciais menos os gastos)
+  // Atualiza o painel principal (10 pontos iniciais menos os gastos)
   document.getElementById('custo').innerText = 10 - pontosGastos;
 }
 
@@ -438,10 +438,10 @@ function atualizarBonusdeRaca(racaSelecionada) {
 
   // 4. Aplica os valores base da nova raça puxando do nosso banco de dados
   for (let i = 0; i < 6; i++) {
-    // NOVA SINTAXE: Busca o array "base" da raça selecionada no bancoRacas
+    // Busca o array "base" da raça selecionada no bancoRacas
     camposRacas[i].value = bancoRacas[racaSelecionada].base[i];
 
-    // Chama a função de soma (que iremos refatorar no próximo tópico)
+    // Atualiza o total do atributo
     processarMudanca(camposRacas[i].id);
   }
   CriarCheckbox(racaSelecionada);
@@ -454,29 +454,29 @@ function HabilitarInputsPersonalizados() {
 }
 
 function ValorMaior(campo) {
-  //Ao ser chamada, essa função armazena o campo passado, adiciona +2 ao seu valor e
-  let b1 = document.getElementById(campo); //chama a função de somar no total do atributo passando o campo de bônus racial do atributo correspondente
+  // Soma +2 no bônus racial e atualiza o total
+  let b1 = document.getElementById(campo);
   b1.value = Number(b1.value) + 2;
   processarMudanca(campo);
 }
 
 function ValorMenor(campo) {
-  //Ao ser chamada, essa função armazena o campo passado, adiciona +1 ao seu valor e
-  let b1 = document.getElementById(campo); //chama a função de somar no total do atributo passando o campo de bônus racial do atributo correspondente
+  // Soma +1 no bônus racial e atualiza o total
+  let b1 = document.getElementById(campo);
   b1.value = Number(b1.value) + 1;
   processarMudanca(campo);
 }
 
 function Penalidade(campo) {
-  //Ao ser chamada, essa função armazena o campo passado, diminui -1 ao seu valor e
-  let b1 = document.getElementById(campo); //chama a função de somar no total do atributo passando o campo de bônus racial do atributo correspondente
+  // Subtrai 1 do bônus racial e atualiza o total
+  let b1 = document.getElementById(campo);
   b1.value = Number(b1.value) - 1;
   processarMudanca(campo);
 }
 
 function PenalidadeMaior(campo) {
-  //Ao ser chamada, essa função armazena o campo passado, diminui -2 ao seu valor e
-  let b1 = document.getElementById(campo); //chama a função de somar no total do atributo passando o campo de bônus racial do atributo correspondente
+  // Subtrai 2 do bônus racial e atualiza o total
+  let b1 = document.getElementById(campo);
   b1.value = Number(b1.value) - 2;
   processarMudanca(campo);
 }
@@ -539,7 +539,7 @@ function CriarCheckbox(racaSelecionada) {
 }
 
 function CriarTamanhos() {
-  //cria os arrays de labels e boxes, cria os elementos, os armazena e dá a eles os ids e as funções
+  // Cria os labels e checkboxes e os adiciona à tela
   let raca = document.getElementById('racas');
   let valor = raca.options[raca.selectedIndex].value;
   let labels = new Array(2);
@@ -570,7 +570,7 @@ function CriarTamanhos() {
 }
 
 function CriarAtrKally() {
-  //cria os arrays de labels e boxes, cria os elementos e os armazena e dá a eles os ids e as funções
+  // Cria os labels e checkboxes e os adiciona à tela
   let labels = new Array(2);
   let box = new Array(2);
   for (let i = 0; i < 2; i++) {
@@ -691,7 +691,7 @@ function BonusRacaCheckbox(checkbox) {
   }
 
   // 2. Gerador Padrão (Para todas as outras raças)
-  // Veja como o limite (1, 2 ou 3) agora é injetado dinamicamente pela variável limiteDeEscolhas!
+  // O limite de escolhas vem de limiteDeEscolhas (1, 2 ou 3)
   if (c.checked) {
     if (checkBoxSelecionadas < limiteDeEscolhas) {
       ValorMenor(campo);
@@ -708,20 +708,20 @@ function BonusRacaCheckbox(checkbox) {
 }
 
 function BonusTamanho(checkbox) {
-  //A função recebe o id da checkbox de tamanho que foi clicada
-  let raca = document.getElementById('racas'); //Recebe o select de raças
-  let valor = raca.options[raca.selectedIndex].value; //Armazena a raça selecionada
-  let c = document.getElementById(checkbox); //Recebe o id da checkbox selecionada
+  // A função recebe o id da checkbox de tamanho que foi clicada
+  let raca = document.getElementById('racas');
+  let valor = raca.options[raca.selectedIndex].value;
+  let c = document.getElementById(checkbox);
   if (valor == 'duende' || valor == 'duendeVM') {
-    //Se for um dos duendes
+    // Se for um dos duendes
     if (c.checked) {
       if (checkBoxBonusSelecionadas < 1) {
         if (checkbox == 'selet_peq') {
-          //se o tamanho minúsculo for selecionado
-          Penalidade('raca_for'); //aplica o -1 em força
+          // Se o tamanho minúsculo for selecionado
+          Penalidade('raca_for'); // Aplica o -1 em força
           checkBoxBonusSelecionadas++;
         } else {
-          Penalidade('raca_des'); //Mesma lógica acima, mas muda o tamanho pra grande e o atributo pra destreza
+          Penalidade('raca_des'); // Tamanho grande: penalidade em Destreza
           checkBoxBonusSelecionadas++;
         }
       } else {
@@ -729,7 +729,7 @@ function BonusTamanho(checkbox) {
       }
     } else {
       if (checkBoxBonusSelecionadas >= 0) {
-        //inverte a lógica acima, se deixar de ser selecionado tira o redutor
+        // Ao desmarcar, remove a penalidade
         if (checkbox == 'selet_peq') {
           ValorMenor('raca_for');
           checkBoxBonusSelecionadas--;
@@ -740,7 +740,7 @@ function BonusTamanho(checkbox) {
       }
     }
   } else {
-    //Para todas as outras raças com tamanho variado, segue a mesma lógica
+    // Outras raças com tamanho variado: mesma lógica, sempre em Destreza
     if (c.checked) {
       if (checkBoxBonusSelecionadas < 1) {
         if (checkbox == 'selet_peq') {
@@ -768,21 +768,20 @@ function BonusTamanho(checkbox) {
 }
 
 function BonusKallyanach(checkbox) {
-  //A função recebe o id da checkbox de bônus de kallyanach que foi clicada
-  let c = document.getElementById(checkbox); //armazena a checkbox selecionada
+  // Controla os modos +2 em 1 atributo / +1 em 2 atributos do kallyanach
+  let c = document.getElementById(checkbox);
   if (c.checked) {
-    //Se a checkbox está selecionada
+    // Se a checkbox está selecionada
     if (checkBoxBonusSelecionadas < 1) {
-      //Se não tem nenhuma das duas selecionadas
-      checkBoxBonusSelecionadas++; //Encrementa a quantidade
+      // Se não tem nenhuma das duas selecionadas
+      checkBoxBonusSelecionadas++;
     } else {
-      c.checked = false; //Se não, mantem deselecionada
+      c.checked = false;
     }
   } else {
-    //Se a checkbox não está selecionada
-    //if (checkBoxBonusSelecionadas >= 0) {//Se uma das duas está selecionada
-    checkBoxBonusSelecionadas--; //Decrementa a quantidade
-    checkBoxSelecionadas = 0; //Zera o bônus racial em todos os atributos
+    // Se a checkbox não está selecionada
+    checkBoxBonusSelecionadas--;
+    checkBoxSelecionadas = 0;
     document.getElementById('selet_for').checked = false;
     document.getElementById('selet_des').checked = false;
     document.getElementById('selet_con').checked = false;
@@ -791,9 +790,8 @@ function BonusKallyanach(checkbox) {
     document.getElementById('selet_car').checked = false;
     for (let i = 0; i < 6; i++) {
       camposRacas[i].value = 0;
-      processarMudanca(camposRacas[i].id); // Nova chamada unificada
+      processarMudanca(camposRacas[i].id);
     }
-    //}
   }
 }
 
@@ -852,7 +850,7 @@ const tabelaAtributos = document.querySelector('table');
 tabelaAtributos.addEventListener('focusout', function (event) {
   // Verifica se o elemento que perdeu o foco foi um dos nossos inputs
   if (event.target.tagName === 'INPUT' && event.target.type === 'number') {
-    // Chama a função unificada do Tópico 4 passando o ID do campo
+    // Atualiza o total do atributo
     processarMudanca(event.target.id);
 
     // Se for a coluna de valores base (val_), também recalcula o custo total
