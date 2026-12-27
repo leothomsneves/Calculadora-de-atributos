@@ -1,99 +1,131 @@
-th, td{
-    border: 1px solid black;
-    margin: 0 auto;
-    text-align: center;
-    height: 50px;
-    width: 60px;
-}
-table{
-    margin: 0 auto;
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
 }
 
-body{
-    background-image: url("./bg.jpg");
+body {
+  background-image: url('./bg.jpg');
+  min-height: 100vh; /* Ocupa pelo menos 100% da altura da tela */
+  display: flex;
+  flex-direction: column;
+  margin: 0;
 }
 
-footer{
-    background-color: black;
-    color: white;
-    position: absolute;
-    bottom: 0;
-    left: 0;
+#controle {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+  align-items: start;
+  justify-items: center; /* Centraliza o conteúdo dentro de cada bloco */
+}
+
+#controle,
+table {
+  flex-shrink: 0;
+}
+
+table {
+  margin: 0 auto;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid black;
+  text-align: center;
+  height: 50px;
+  width: 60px;
+}
+
+footer {
+  background-color: black;
+  color: white;
+  margin-top: auto; /* A mágica acontece aqui: empurra o rodapé para o fim do espaço livre */
+  width: 100%;
+  text-align: center;
+  padding: 15px 0;
+}
+
+a {
+  color: rgb(0, 195, 255);
+}
+
+a:active {
+  color: rgb(0, 195, 255);
+}
+
+input[type='number'] {
+  background-color: #d4bd95;
+  border: none;
+  margin: 0 auto;
+  text-align: center;
+  width: 60px;
+  height: 50px;
+}
+
+input:focus {
+  outline: 2px solid rgb(172, 27, 27); /* O mesmo vermelho escuro dos custos e da pontuação */
+}
+
+.Celula_header {
+  background-color: black;
+  color: #d4bd95;
+}
+
+#header_custo {
+  background-color: rgb(172, 27, 27);
+  color: #d4bd95;
+  border-style: none;
+}
+
+.Celula_custo {
+  border-top-style: none;
+  border-left-style: none;
+  border-right-style: none;
+  border-bottom: 1px solid rgb(172, 27, 27);
+}
+
+#pontos {
+  background-color: rgb(172, 27, 27);
+  color: #d4bd95;
+}
+
+#pontuacao {
+  border: 3px solid rgb(172, 27, 27);
+  width: fit-content;
+  text-align: center;
+}
+
+@media (max-width: 430px) {
+  table {
     width: 100%;
-    height: 20%;
-    text-align: center;
-}
+    table-layout: fixed;
+  }
 
-a{
-    color: rgb(0, 195, 255);
-}
+  th,
+  td {
+    width: auto;
+  }
 
-a:active{
-    color: rgb(0, 195, 255);
-}
+  th:first-child {
+    width: 100px;
+  }
 
-input[type=number]{
-    background-color: #d4bd95;
-    border: none;
-    margin: 0 auto;
-    text-align: center;
-    width: 60px;
-    height: 50px;
-}
+  input[type='number'] {
+    width: 100%;
+  }
 
-input:focus{
-    outline: none;
-}
+  th {
+    font-size: 14px;
+  }
 
-#controle{
-    display: grid;
-    grid-template-areas: "seletor checktamanhos checkracas selectanimal pontuacao";
-    margin-bottom: 5px;
-}
-
-#seletor{
-    grid-area: seletor;
-}
-
-#checkracas{
-    grid-area: checkracas;
-}
-
-#checktamanhos{
-    grid-area: checktamanhos;
-}
-
-#selectanimal{
-    grid-area: selectanimal;
-}
-
-.Celula_header{
-    background-color: black;
-    color: #d4bd95;
-}
-
-#header_custo{
-    background-color: rgb(172, 27, 27);
-    color: #d4bd95;
-    border-style: none;
-}
-
-.Celula_custo{
-    border-top-style: none;
-    border-left-style: none;
-    border-right-style: none;
-    border-bottom: 1px solid rgb(172, 27, 27) ;
-}
-
-#pontos{
-    background-color: rgb(172, 27, 27);
-    color: #d4bd95;
-}
-
-#pontuacao{
-    border: 3px solid rgb(172, 27, 27);
-    grid-column: 3/4;
-    width: fit-content;
-    text-align: center;
-    grid-area: pontuacao;
+  footer {
+    width: 100%;
+    align-self: stretch;
+    padding: 15px 20px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
 }
