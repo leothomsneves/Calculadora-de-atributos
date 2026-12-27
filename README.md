@@ -4,6 +4,8 @@ Calculadora de compra de atributos para criação de personagens de Tormenta 20.
 Selecione a raça, distribua os 10 pontos e veja o total de cada atributo e o
 custo em tempo real, sem fazer conta na mão.
 
+**[Acesse a calculadora online](https://leothomsneves.github.io/Calculadora-de-atributos/)**
+
 ## Funcionalidades
 
 - **73 raças** agrupadas por livro, com os modificadores aplicados automaticamente
